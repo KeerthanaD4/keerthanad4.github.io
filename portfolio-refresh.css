@@ -80,7 +80,9 @@ body { background: var(--dark-bg); }
 .project-link { color: var(--primary-color); font-size: .9rem; font-weight: 500; }
 .cert-card, .contact-info, .contact-form, .experience-content { border: 1px solid var(--border-color); }
 .cert-card { height: calc(100% - 30px); }
-.cert-badge { background: #302d59; color: var(--primary-color); }
+.cert-badge { width: 70px; min-width: 70px; height: 60px; padding: 8px; border-radius: 12px; background: #fff; }
+.cert-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cert-logo-microsoft { width: 34px; height: 34px; }
 .cert-issuer { color: var(--primary-color); }
 .experience-year { color: #101326; }
 .experience-details { color: var(--text-color-light); }
