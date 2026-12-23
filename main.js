@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const subject = String(fields.get('subject') || '');
             const body = String(fields.get('message') || '') + '\n\nFrom: ' +
                 String(fields.get('name') || '') + '\nEmail: ' + String(fields.get('email') || '');
-            window.location.href = 'mailto:keerthanadevhari37@gmail.com?subject=' +
+            window.location.href = 'mailto:keerthanad040202@gmail.com?subject=' +
                 encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         });
     }
