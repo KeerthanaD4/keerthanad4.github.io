@@ -20,7 +20,7 @@ body { background: var(--dark-bg); }
 .hero-section { min-height: min(670px, 100vh); height: auto; padding: 110px 0 56px; background: radial-gradient(ellipse at 78% 38%, #253053 0%, transparent 40%), var(--dark-bg); }
 .hero-section::before { pointer-events: none; background: radial-gradient(circle at 12% 15%, rgba(169,152,255,.08), transparent 35%); }
 .hero-layout { position: relative; display: grid; grid-template-columns: 1.25fr .85fr; gap: 3rem; align-items: center; }
-.hero-kicker, .project-eyebrow { color: var(--secondary-color); font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.hero-kicker { color: var(--secondary-color); font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .hero-kicker { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .8rem; border: 1px solid #33445b; border-radius: 99px; background: #172438; margin-bottom: 1.35rem; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary-color); }
 .hero-text h1 { font-size: clamp(2.4rem, 4.5vw, 4.25rem); line-height: 1.12; letter-spacing: -.045em; margin-bottom: .8rem; }
@@ -70,11 +70,9 @@ body { background: var(--dark-bg); }
 .art-query { color: #aefff0; background: linear-gradient(135deg, #153b48, #246356 60%, #293856); }
 .art-phase { color: #c8d8ff; background: linear-gradient(135deg, #233053, #385688 55%, #3e365d); }
 .art-orbit { position: absolute; inset: -50% -10%; z-index: -1; opacity: .32; background: repeating-linear-gradient(120deg, transparent 0 25px, #ffffff30 26px 27px, transparent 28px 52px); transform: rotate(-10deg); }
-.art-icon { display: grid; place-items: center; width: 72px; height: 72px; border: 1px solid #ffffff60; border-radius: 20px; background: #ffffff12; margin-bottom: 23px; }
+.art-icon { display: grid; place-items: center; width: 72px; height: 72px; border: 1px solid #ffffff60; border-radius: 20px; background: #ffffff12; }
 .art-icon svg { width: 42px; height: 42px; }
-.art-caption { position: absolute; bottom: 14px; font-size: .72rem; letter-spacing: .035em; opacity: .9; }
 .project-info { padding: 1.3rem; }
-.project-eyebrow { font-size: .65rem; margin-bottom: .5rem; }
 .project-info h4 { letter-spacing: -.025em; margin-bottom: .6rem; }
 .project-info p { font-size: .91rem; line-height: 1.7; }
 .project-tags { gap: .4rem; margin-bottom: 1rem; }
