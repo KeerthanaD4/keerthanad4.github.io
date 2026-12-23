@@ -1,125 +1,64 @@
-// Wait for DOM to load
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     'use strict';
-
-    // Initialize AOS (Animate On Scroll)
-    AOS.init({
-        duration: 800,
-        easing: 'ease-in-out',
-        once: true,
-        mirror: false
-    });
-
-    // Navbar scroll behavior
+    if (window.AOS && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.AOS.init({ duration: 650, once: true });
+    }
     const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 100) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-
-    // Back to top button
-    const backToTopButton = document.querySelector('.back-to-top');
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-            backToTopButton.classList.add('active');
-        } else {
-            backToTopButton.classList.remove('active');
-        }
-    });
-
-    // Smooth scrolling for nav links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 70,
-                    behavior: 'smooth'
-                });
-            }
+    const backToTop = document.querySelector('.back-to-top');
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.navbar-nav .nav-link'));
+    function updateNavigation() {
+        const scrollY = window.scrollY;
+        if (navbar) navbar.classList.toggle('scrolled', scrollY > 100);
+        if (backToTop) backToTop.classList.toggle('active', scrollY > 300);
+        let current = sections[0] && sections[0].id;
+        sections.forEach(function (section) {
+            if (section.offsetTop <= scrollY + 150) current = section.id;
+        });
+        navLinks.forEach(function (link) {
+            const active = link.getAttribute('href') === '#' + current;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    updateNavigation();
+    navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+            const menu = document.getElementById('navbarNav');
+            const toggler = document.querySelector('.navbar-toggler');
+            if (menu && menu.classList.contains('show') && toggler) toggler.click();
         });
     });
-
-    // Project Filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectItems = document.querySelectorAll('.project-item');
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            
-            // Add active class to clicked button
-            this.classList.add('active');
-            
-            const filterValue = this.getAttribute('data-filter');
-            
-            projectItems.forEach(item => {
-                if (filterValue === 'all') {
-                    item.style.display = 'block';
-                } else {
-                    const categories = item.getAttribute('data-category');
-                    if (categories && categories.includes(filterValue)) {
-                        item.style.display = 'block';
-                    } else {
-                        item.style.display = 'none';
-                    }
-                }
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+    const projects = Array.from(document.querySelectorAll('.project-item'));
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            const filter = button.dataset.filter;
+            buttons.forEach(function (other) {
+                const active = other === button;
+                other.classList.toggle('active', active);
+                other.setAttribute('aria-pressed', String(active));
+            });
+            projects.forEach(function (project) {
+                const categories = (project.dataset.category || '').split(/\s+/);
+                project.hidden = filter !== 'all' && !categories.includes(filter);
             });
         });
     });
-
-    // Contact form submission
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // In a real implementation, this would send the form data to the server
-            // For now, we'll just show an alert
-            alert('Thank you for your message! This is a demo contact form.');
-            contactForm.reset();
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const fields = new FormData(form);
+            const subject = String(fields.get('subject') || '');
+            const body = String(fields.get('message') || '') + '\n\nFrom: ' +
+                String(fields.get('name') || '') + '\nEmail: ' + String(fields.get('email') || '');
+            window.location.href = 'mailto:keerthanadevhari37@gmail.com?subject=' +
+                encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         });
     }
-
-    // Activate navbar links based on scroll position
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-
-    window.addEventListener('scroll', () => {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            
-            if (window.scrollY >= sectionTop - 200) {
-                current = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // Handle mobile menu collapse on click
-    const navbarToggler = document.querySelector('.navbar-toggler');
-    const navbarCollapse = document.querySelector('.navbar-collapse');
-
-    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            if (navbarCollapse.classList.contains('show')) {
-                navbarToggler.click();
-            }
-        });
-    });
+    const year = document.getElementById('currentYear');
+    if (year) year.textContent = new Date().getFullYear();
 });
